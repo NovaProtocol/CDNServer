@@ -20,7 +20,7 @@ _HTML = "public, max-age=300"
 _NO_STORE = "no-store"
 
 _CONTROL_PREFIXES = ("/manage", "/api/")
-_CONTENT_PREFIXES = ("/vendor/", "/custom-")
+_CONTENT_PREFIXES = ("/vendor/", "/assets/vendor/", "/custom-")
 _RESERVED_LANGUAGES = ("material", "flat", "brutalism", "glassmorphism", "neomorphism")
 
 
