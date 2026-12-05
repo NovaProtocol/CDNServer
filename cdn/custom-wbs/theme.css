@@ -194,8 +194,8 @@ select.form-control:not([size]):not([multiple]){padding:0.375rem 0.75rem}.form-c
 .task-item.bg-current{background:#e8f4ff}
 .task-log{background:#f8f9fa;padding:.5rem;border-radius:4px;max-height:200px;overflow-y:auto;font-family:monospace;font-size:.75rem;white-space:pre-wrap}
 .task-log pre{margin:0;padding:0;background:transparent;color:#1a1a2e;font-size:inherit;white-space:pre-wrap}
-.task-log::-webkit-scrollbar{width:4px}
-.task-log::-webkit-scrollbar-thumb{background:#ccc;border-radius:2px}
+.task-log{scrollbar-width:thin;scrollbar-color:#ccc #f8f9fa}
+@supports not (scrollbar-color:auto){.task-log::-webkit-scrollbar{width:4px}.task-log::-webkit-scrollbar-thumb{background:#ccc;border-radius:2px}}
 .key-readonly{font-family:monospace;font-size:.78rem;cursor:default;background:#fff}
 .revoked-row{opacity:.6}
 .due-amount{color:#e94560;font-weight:600}

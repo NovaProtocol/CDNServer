@@ -80,7 +80,7 @@ def test_kit_url_is_stable(client):
     """The version lives in the app, so a template never carries it."""
     resp = client.get("/kit/flat/dark", follow_redirects=False)
     assert resp.status_code == 302
-    assert resp.headers["location"] == "/flat/dark/theme.css?v=9"
+    assert resp.headers["location"] == "/flat/dark/theme.css?v=10"
 
 
 def test_kit_url_rejects_an_unknown_theme(client):
