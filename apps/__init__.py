@@ -45,10 +45,12 @@ def create_app() -> FastAPI:
     app.mount("/vendor", StaticFiles(directory=str(VENDOR_DIR)), name="vendor")
 
     from apps.routes.assets import router as assets_router
+    from apps.routes.kits import router as kits_router
     from apps.routes.landing import router as landing_router
     from apps.routes.manage import router as manage_router
     from apps.routes.parity import router as parity_router
 
+    app.include_router(kits_router)
     app.include_router(assets_router)
     app.include_router(parity_router)
     app.include_router(manage_router)
