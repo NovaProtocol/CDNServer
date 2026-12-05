@@ -74,3 +74,15 @@ def test_asset_list_exposes_public_url(client):
     resp = client.get("/api/assets")
     assert resp.status_code == 200
     assert all("url" in asset for asset in resp.json())
+
+
+def test_kit_url_is_stable(client):
+    """The version lives in the app, so a template never carries it."""
+    resp = client.get("/kit/flat/dark", follow_redirects=False)
+    assert resp.status_code == 302
+    assert resp.headers["location"] == "/flat/dark/theme.css?v=9"
+
+
+def test_kit_url_rejects_an_unknown_theme(client):
+    assert client.get("/kit/flat/sepia", follow_redirects=False).status_code == 404
+    assert client.get("/kit/nope/dark", follow_redirects=False).status_code == 404
