@@ -17,7 +17,7 @@ router = APIRouter(tags=["kits"])
 
 # Bump when a kit's CSS changes: every consumer picks it up on the next request
 # instead of waiting for a year-long immutable cache to expire.
-KIT_VERSION = 9
+KIT_VERSION = 10
 
 _KITS = ("flat", "material", "brutalism", "glassmorphism", "neomorphism")
 _MODES = ("dark", "light")
