@@ -2,7 +2,8 @@ from __future__ import annotations
 
 import logging
 import re
-from datetime import datetime, timezone
+from collections.abc import Sequence
+from datetime import UTC, datetime
 from pathlib import Path
 
 import httpx
@@ -32,11 +33,11 @@ async def refresh_asset(asset: Asset) -> str:
         resp.raise_for_status()
         dest.write_bytes(resp.content)
     asset.path = str(dest.relative_to(VENDOR_DIR))
-    asset.updated_at = datetime.now(timezone.utc)
+    asset.updated_at = datetime.now(UTC)
     return asset.path
 
 
-async def seed_vendor(assets: list[Asset] | None = None) -> None:
+async def seed_vendor(assets: Sequence[Asset] | None = None) -> None:
     """Make sure every registered asset exists on disk.
 
     The writable volume starts empty and the image carries no baked copies, so
@@ -62,8 +63,8 @@ async def seed_vendor(assets: list[Asset] | None = None) -> None:
             logger.exception("vendor seed failed for %s", asset.name)
 
 
-_NPM = re.compile(r"cdn\.jsdelivr\.net/npm/((?:@[^/]+/)?[^/@]+)@([^/]+)", re.I)
-_CDNJS = re.compile(r"cdnjs\.cloudflare\.com/ajax/libs/([^/]+)/", re.I)
+_NPM = re.compile(r"cdn\.jsdelivr\.net/npm/((?:@[^/]+/)?[^/@]+)@([^/]+)", re.IGNORECASE)
+_CDNJS = re.compile(r"cdnjs\.cloudflare\.com/ajax/libs/([^/]+)/", re.IGNORECASE)
 
 
 async def check_latest(asset: Asset) -> str:

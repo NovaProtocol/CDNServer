@@ -28,6 +28,7 @@ TARGETS = {
     "NovaProtocol": "templates",
     "ServerDashboard": "dashboard/templates",
     "CDNServer": "templates",
+    "MathBank": "templates",
 }
 PROJECTS = Path("/projects")
 

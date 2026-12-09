@@ -30,7 +30,11 @@ def languages() -> list[str]:
 def custom_kits() -> list[str]:
     if not CDN_ROOT.exists():
         return []
-    return [p.name for p in sorted(CDN_ROOT.iterdir()) if p.is_dir() and p.name.startswith("custom-")]
+    return [
+        p.name
+        for p in sorted(CDN_ROOT.iterdir())
+        if p.is_dir() and p.name.startswith("custom-")
+    ]
 
 
 def kit_path(language: str, theme: str, *parts: str) -> Path:

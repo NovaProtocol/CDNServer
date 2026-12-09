@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import re
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from urllib.parse import urlparse
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -15,7 +15,7 @@ from apps.security import require_manage
 
 router = APIRouter(prefix="/api/assets")
 
-_EXT_RE = re.compile(r"\.(min\.)?(js|css|woff2?|ttf|otf|eot|json|svg|png|jpe?g|gif|map)$", re.I)
+_EXT_RE = re.compile(r"\.(min\.)?(js|css|woff2?|ttf|otf|eot|json|svg|png|jpe?g|gif|map)$", re.IGNORECASE)
 _VERSION_RE = re.compile(r"@(\d+(?:\.\d+){0,3})|/(\d+(?:\.\d+){0,3})/")
 
 
@@ -94,7 +94,7 @@ async def create_asset(payload: AssetCreate) -> dict:
         await session.flush()
         try:
             await refresh_asset(asset)
-        except Exception as exc:  # noqa: BLE001 - surface any fetch failure to the owner
+        except Exception as exc:
             await session.rollback()
             raise HTTPException(status_code=400, detail=f"could not fetch upstream: {exc}") from exc
         await session.commit()
@@ -120,7 +120,7 @@ async def check_all() -> dict:
             if latest and latest != asset.latest_version:
                 asset.latest_version = latest
                 updated += 1
-            asset.checked_at = datetime.now(timezone.utc)
+            asset.checked_at = datetime.now(UTC)
         await session.commit()
     return {"ok": True, "updated": updated}
 

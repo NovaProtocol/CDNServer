@@ -18,7 +18,13 @@ def main() -> None:
 
     import uvicorn
 
-    uvicorn.run("apps:create_app", factory=True, host="0.0.0.0", port=7081, reload=args.mode == "debug")
+    uvicorn.run(
+        "apps:create_app",
+        factory=True,
+        host="127.0.0.1",
+        port=7081,
+        reload=args.mode == "debug",
+    )
 
 
 if __name__ == "__main__":
