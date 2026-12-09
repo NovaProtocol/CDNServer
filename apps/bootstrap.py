@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-import time
+import asyncio
 
 import structlog
 from sqlalchemy import select
@@ -36,7 +36,7 @@ async def init_schema() -> None:
             errno = getattr(exc.orig, "args", [None])[0]
             if errno not in (1050, 1061, 1684):
                 raise
-            time.sleep(0.5 * attempt)
+            await asyncio.sleep(0.5 * attempt)
 
 
 async def seed_assets() -> None:

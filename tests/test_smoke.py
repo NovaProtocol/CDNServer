@@ -7,10 +7,10 @@ os.environ.setdefault("DEPLOYMENT_TYPE", "debug")
 os.environ.setdefault("SECRET_KEY", "x" * 32)
 os.environ.setdefault("DATABASE_URL", "sqlite+aiosqlite:///./.test_cdn.db")
 
-import pytest  # noqa: E402
-from fastapi.testclient import TestClient  # noqa: E402
+import pytest
+from fastapi.testclient import TestClient
 
-from apps import create_app  # noqa: E402
+from apps import create_app
 
 _DB = Path(".test_cdn.db")
 

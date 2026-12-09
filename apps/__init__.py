@@ -7,16 +7,21 @@ from fastapi.staticfiles import StaticFiles
 
 from apps.config import CDN_ROOT, STATIC_DIR, VENDOR_DIR, get_config
 from apps.errors import install_error_handlers
-from apps.middleware import CacheControlMiddleware, PermissiveCORSMiddleware, RequestIDMiddleware
+from apps.middleware import (
+    CacheControlMiddleware,
+    PermissiveCORSMiddleware,
+    RequestIDMiddleware,
+)
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    from sqlalchemy import select
+
     from apps.bootstrap import init_schema, seed_assets
     from apps.db import get_sessionmaker
     from apps.models import Asset
     from apps.rehost import seed_vendor
-    from sqlalchemy import select
 
     await init_schema()
     await seed_assets()

@@ -21,7 +21,13 @@ _CODES = {
 def _envelope(request: Request, status: int, code: str, message: str) -> JSONResponse:
     return JSONResponse(
         status_code=status,
-        content={"error": {"code": code, "message": message, "request_id": request.headers.get("X-Request-ID")}},
+        content={
+            "error": {
+                "code": code,
+                "message": message,
+                "request_id": request.headers.get("X-Request-ID"),
+            }
+        },
     )
 
 

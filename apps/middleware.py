@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import uuid
+from typing import ClassVar
 
 import structlog
 from starlette.middleware.base import BaseHTTPMiddleware, RequestResponseEndpoint
@@ -37,7 +38,7 @@ class PermissiveCORSMiddleware(BaseHTTPMiddleware):
     Origin, which is wrong for a public CDN, a plain GET of a kit must always be
     usable cross-origin."""
 
-    _PREFLIGHT = {
+    _PREFLIGHT: ClassVar[dict[str, str]] = {
         "Access-Control-Allow-Origin": "*",
         "Access-Control-Allow-Methods": "GET, HEAD, POST, OPTIONS",
         "Access-Control-Allow-Headers": "*",
